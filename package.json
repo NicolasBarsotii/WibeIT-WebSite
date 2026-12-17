@@ -1,0 +1,15 @@
+{
+  "name": "wibeit-website",
+  "version": "4.0.1",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/seo.test.mjs",
+    "check": "npm test && npm run build",
+    "release:check": "node scripts/release-check.mjs",
+    "build:vercel": "node scripts/vercel-build.mjs"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

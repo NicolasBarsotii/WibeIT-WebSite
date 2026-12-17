@@ -1,0 +1,14 @@
+/* V3.5: estabilidade, foco e legibilidade sem mudar a identidade. */
+:focus-visible{outline:3px solid #2563eb;outline-offset:4px;box-shadow:0 0 0 2px #fff}
+.hero :focus-visible,.projects-section :focus-visible,.footer :focus-visible,.conversion-banner :focus-visible,.gallery-dialog :focus-visible{outline-color:#b7d5ff;box-shadow:0 0 0 2px #101d31}
+#conteudo:focus{outline:none;box-shadow:none}
+main [id]{scroll-margin-top:100px}
+img{max-width:100%}
+.case-video video{height:auto;aspect-ratio:9/16}
+/* Do not hide the largest above-the-fold content while entrance animates. */
+@media(prefers-reduced-motion:no-preference){.hero-copy,.hero-visual{animation:none}}
+@media(pointer:coarse){.menu,.case-filters button,.portfolio-tools button,.gallery-dialog button,.faq-list summary{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* V4.0: valor sob consulta sem quebra de layout. */
+.offer strong.offer-consult{font-size:clamp(1.45rem,2.3vw,2rem);line-height:1.25;letter-spacing:-.03em}

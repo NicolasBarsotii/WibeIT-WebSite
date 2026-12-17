@@ -1,0 +1,101 @@
+{
+  "pages": {
+    "index.html": {
+      "name": "WibeIT",
+      "title": "WibeIT | Sites, sistemas, aplicativos e soluções tecnológicas",
+      "description": "Desenvolvimento de landing pages, sites, sistemas e aplicativos nativos, automação com IA, chatbots, design e infraestrutura em São Paulo."
+    },
+    "privacidade.html": {
+      "name": "Privacidade",
+      "title": "Privacidade e dados de contato | WibeIT",
+      "description": "Entenda como a WibeIT trata as informações do briefing comercial, os canais de atendimento e a medição opcional de conversões."
+    },
+    "portfolio/bistro-aurora/index.html": {
+      "name": "Bistrô Aurora",
+      "title": "Bistrô Aurora | Landing page para restaurante — WibeIT",
+      "description": "Estudo de caso demonstrativo de landing page para restaurante: cardápio, experiência de navegação, identidade visual e fluxo conceitual de reservas."
+    },
+    "portfolio/techstore-manager/index.html": {
+      "name": "TechStore Manager",
+      "title": "TechStore Manager | Sistema de gestão comercial — WibeIT",
+      "description": "Conheça o sistema demonstrativo de gestão comercial da WibeIT: produtos, estoque, vendas, indicadores e relatórios integrados."
+    },
+    "portfolio/techzone/index.html": {
+      "name": "TechZone",
+      "title": "TechZone | Campanha publicitária e design — WibeIT",
+      "description": "Estudo de caso da campanha conceitual Upgrade Seu Setup: identidade visual, banners, carrossel e vídeo promocional de periféricos."
+    }
+  },
+  "services": [
+    {
+      "name": "Landing pages",
+      "description": "Transforme visitantes em oportunidades de contato.",
+      "fragment": "servico-01"
+    },
+    {
+      "name": "Sites institucionais",
+      "description": "Apresente sua empresa com credibilidade e clareza.",
+      "fragment": "servico-02"
+    },
+    {
+      "name": "Sistemas personalizados",
+      "description": "Centralize informações e simplifique a operação.",
+      "fragment": "servico-03"
+    },
+    {
+      "name": "Aplicativos móveis nativos",
+      "description": "Leve seus serviços e processos para o celular.",
+      "fragment": "servico-04"
+    },
+    {
+      "name": "Automação com inteligência artificial",
+      "description": "Reduza tarefas repetitivas e conecte seus processos.",
+      "fragment": "servico-05"
+    },
+    {
+      "name": "Desenvolvimento de chatbots",
+      "description": "Organize o atendimento e a triagem de solicitações.",
+      "fragment": "servico-06"
+    },
+    {
+      "name": "Banners e artes digitais",
+      "description": "Destaque sua marca com comunicação visual consistente.",
+      "fragment": "servico-07"
+    },
+    {
+      "name": "Edição de fotos",
+      "description": "Melhore a apresentação das suas imagens.",
+      "fragment": "servico-08"
+    },
+    {
+      "name": "Edição de vídeos",
+      "description": "Comunique sua mensagem em vídeos mais claros e envolventes.",
+      "fragment": "servico-09"
+    },
+    {
+      "name": "Formatação",
+      "description": "Prepare seu computador para voltar à rotina de uso.",
+      "fragment": "servico-10"
+    },
+    {
+      "name": "Manutenção",
+      "description": "Identifique problemas e recupere a funcionalidade do equipamento.",
+      "fragment": "servico-11"
+    },
+    {
+      "name": "Montagem de computadores",
+      "description": "Monte uma configuração adequada à sua necessidade.",
+      "fragment": "servico-12"
+    },
+    {
+      "name": "Upgrades",
+      "description": "Melhore o equipamento sem trocar tudo desnecessariamente.",
+      "fragment": "servico-13"
+    },
+    {
+      "name": "Consultoria de compra",
+      "description": "Escolha equipamentos com mais segurança e clareza.",
+      "fragment": "servico-14"
+    }
+  ]
+}
