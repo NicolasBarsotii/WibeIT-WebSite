@@ -4,6 +4,8 @@
 
 Site institucional e portfólio comercial da **WibeIT**, empresa de soluções tecnológicas. A proposta é apresentar serviços, demonstrar competências e facilitar a preparação de pedidos de orçamento.
 
+**Acesse:** [https://wibeit-website.vercel.app](https://wibeit-website.vercel.app/)
+
 **V4.0 — Official Release (código-fonte).** Publicação comercial pendente da configuração oficial e da homologação. O endereço público será acrescentado após o lançamento.
 
 ![Prévia desktop da WibeIT V4.0](docs/preview-desktop.webp)
