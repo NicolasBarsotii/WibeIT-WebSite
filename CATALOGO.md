@@ -1,6 +1,6 @@
-# Catálogo comercial — V3.1
+# Catálogo comercial — V4.0.2
 
-14 serviços confirmados; 5 de Infrastructure pendentes de definição. Escopos sugeridos para revisão comercial.
+14 serviços confirmados; 5 sugestões de Infrastructure aguardam aprovação. Escopos sugeridos para revisão comercial.
 
 ## Landing pages
 
@@ -86,7 +86,7 @@ Destaque sua marca com comunicação visual consistente.
 
 **Condições:** Quantidade, formatos, textos e revisões são acordados antes da produção.
 
-## Edição de fotos
+## Edição de fotografias
 
 Melhore a apresentação das suas imagens.
 
@@ -110,7 +110,7 @@ Comunique sua mensagem em vídeos mais claros e envolventes.
 
 **Condições:** Duração, captação, trilhas licenciadas e revisões dependem da proposta.
 
-## Formatação
+## Formatação de computador
 
 Prepare seu computador para voltar à rotina de uso.
 
@@ -122,7 +122,7 @@ Prepare seu computador para voltar à rotina de uso.
 
 **Condições:** Backup, licenças e deslocamento não estão incluídos na oferta básica; confirme antes da execução.
 
-## Manutenção
+## Diagnóstico e manutenção
 
 Identifique problemas e recupere a funcionalidade do equipamento.
 
@@ -146,7 +146,7 @@ Monte uma configuração adequada à sua necessidade.
 
 **Condições:** Peças, aquisição, entrega e testes específicos devem ser acordados.
 
-## Upgrades
+## Instalação de upgrades
 
 Melhore o equipamento sem trocar tudo desnecessariamente.
 
@@ -158,7 +158,7 @@ Melhore o equipamento sem trocar tudo desnecessariamente.
 
 **Condições:** Não há garantia de ganho específico sem avaliação; peças são orçadas separadamente.
 
-## Consultoria de compra
+## Consultoria de compra de hardware
 
 Escolha equipamentos com mais segurança e clareza.
 
