@@ -1,7 +1,7 @@
-# SEO, desempenho e acessibilidade — V3.5
+# SEO, desempenho e acessibilidade — V4.0.2
 
 ## SEO técnico
-O build gera HTML estático com título e descrição individuais, canônicas absolutas, Open Graph, Twitter Card, imagem social JPEG 1200 × 630, sitemap XML de cinco URLs e robots.txt. URLs com query string não entram no sitemap. O domínio é definido pela variável `WIBEIT_SITE_URL`, não por JavaScript no navegador. O arquivo fonte possui uma diretiva noindex para prévia.
+Em produção, o build gera HTML estático com título e descrição individuais, canônicas absolutas, Open Graph, Twitter Card, imagem social JPEG 1200 × 630, sitemap XML de cinco URLs e robots.txt. URLs com query string não entram no sitemap. O domínio é definido pela variável `WIBEIT_SITE_URL`, não por JavaScript no navegador. O arquivo fonte possui uma diretiva noindex para prévia.
 
 Schema.org utiliza JSON-LD com Organization, WebSite, WebPage, OfferCatalog e 14 serviços visíveis; os estudos de caso incluem BreadcrumbList. Não foram adicionadas avaliações, preços em dados estruturados, endereço ou contatos fictícios. Dados estruturados não garantem recursos especiais nos resultados de busca. Não foi incluído FAQPage para prometer rich results.
 
@@ -31,4 +31,4 @@ CSP restringe recursos à própria origem, bloqueia frames, objetos e submissão
 Referências: https://web.dev/articles/vitals ; https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls ; https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap ; https://vercel.com/docs/project-configuration/vercel-json
 
 ## V4.0
-A publicação indexável da Vercel passa por `npm run build:vercel`, que exige ao menos um canal oficial quando há domínio de produção. O build comum preserva a geração de SEO; prévias continuam `noindex`. Domínios reservados e IPs são rejeitados. Nenhum resultado de Core Web Vitals em produção foi medido.
+A publicação indexável da Vercel passa por `npm run build:vercel`, que exige ambiente reconhecido. Apenas `VERCEL_ENV=production` habilita indexação e exige origem HTTPS e canal válido. A saída usa links para diretórios e mantém os parâmetros de orçamento. Os aliases index.html permanecem acessíveis. A página 404 fica fora do sitemap. Domínios reservados e IPs são rejeitados. Nenhum resultado de Core Web Vitals em produção foi medido.

@@ -1,3 +1,41 @@
+# Validação técnica da V4.0.2
+
+Em 18/12/2026, os 82 arquivos de origem foram conferidos contra a árvore Git da main no commit `80f96ee2aad3b0ba2deac273e03ddb5daf5b81f3`. Os resultados abaixo se referem à cópia local modificada.
+
+| Verificação | Resultado |
+|---|---|
+| Node 22.24.0, instalação limpa e npm run check | 23 testes aprovados |
+| Build de produção simulado com a origem informada | 5 páginas indexáveis com canônicas, sitemap e dados estruturados |
+| Preview com a mesma origem | noindex e sitemap vazio |
+| Produção sem origem ou sem canal | Falha esperada |
+| Chromium 158 em modo headless | 17 grupos aprovados, incluindo 294 referências locais, 14 CTAs, galeria, orçamento e TXT |
+| Saída dist via HTTP local com cabeçalhos globais de vercel.json | 5 páginas e 404.html em 320, 390, 768 e 1440 px, com e sem JavaScript. Sem extravasamento horizontal detectado |
+
+## Reprodução
+
+Use Node 22 e Python com Playwright e BeautifulSoup em ambiente isolado. Instale o Chromium do Playwright ou aponte `CHROMIUM` para um executável compatível. Mantenha as configurações públicas padrão para estes testes.
+
+```bash
+npm ci --ignore-scripts --no-audit --no-fund
+npm run check
+python -m pip install playwright beautifulsoup4
+python -m playwright install chromium
+python tests/validate.py
+python tests/check_dist.py
+```
+
+A regressão principal incorpora os recursos do código-fonte e simula larguras de 320, 360, 390, 768, 1024, 1366 e 1920 px. O segundo teste serve o build em loopback, bloqueia requisições externas e exercita também cliques consecutivos. Para repetir contra produção simulada, execute os comandos de [DEPLOY.md](DEPLOY.md) e rode novamente `python tests/check_dist.py` depois do build.
+
+## Pendências
+
+- Conferir na Vercel o domínio, ambiente, plano de hospedagem, cabeçalhos e o status HTTP real em caminho inexistente. O teste local abre diretamente o arquivo 404.html.
+- Validar Safari, Firefox, dispositivos físicos, leitor de tela, contraste, vídeo, Core Web Vitals e recebimento autorizado dos contatos.
+- Revisar a redação institucional, a oferta essencial de quatro seções e os procedimentos de privacidade antes da divulgação. Nenhum lead foi enviado.
+
+---
+
+## Histórico de validação
+
 # Validação técnica — WibeIT V4.0
 
 Data: 17/12/2026. Base: ZIP V3.5. Código-fonte final, publicação ainda pendente.

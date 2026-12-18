@@ -12,3 +12,15 @@ img{max-width:100%}
 
 /* V4.0: valor sob consulta sem quebra de layout. */
 .offer strong.offer-consult{font-size:clamp(1.45rem,2.3vw,2rem);line-height:1.25;letter-spacing:-.03em}
+
+/* V4.0.2: navegação e canais diretos disponíveis sem JavaScript. */
+[hidden]{display:none!important}
+@media(max-width:850px){
+ .nav:not(.nav-ready){height:auto;min-height:72px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+ .nav:not(.nav-ready) .menu{display:none}
+ .nav:not(.nav-ready) nav{display:flex;position:static;width:100%;padding:0;border:0;gap:4px}
+}
+@media(max-width:850px){
+ .header:has(.nav:not(.nav-ready)){position:static}
+ .nav.nav-ready nav.open{max-height:calc(100dvh - 76px);overflow-y:auto}
+}

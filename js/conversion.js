@@ -40,6 +40,7 @@
   });
   const footer = q('footer [data-contact-links]');
   if (footer) {
+    footer.replaceChildren();
     const channels = [
       ['WhatsApp', phone ? waUrl('Olá, WibeIT! Gostaria de conversar sobre um projeto.') : '', 'whatsapp_open'],
       ['E-mail', address ? `mailto:${mailRecipient}` : '', 'email_open'],
@@ -91,6 +92,7 @@
     if(kind==='whatsapp_open'||kind==='instagram_open'){a.target='_blank';a.rel='noopener noreferrer';}
     a.addEventListener('click',()=>track(kind,'direct'));direct.append(a);direct.hidden=false;
   }
+  direct.replaceChildren();direct.hidden=true;
   if(phone) link('Conversar pelo WhatsApp ↗',waUrl('Olá, WibeIT! Gostaria de conversar sobre um projeto.'),'whatsapp_open');
   if(address) link('Enviar e-mail ↗',`mailto:${mailRecipient}`,'email_open');
   if(instagram) link('Conhecer no Instagram ↗',instagram,'instagram_open');
@@ -109,11 +111,13 @@
     if(!name||message.length<10){status.textContent='Informe um nome e uma descrição com pelo menos 10 caracteres.';return;}
     if(![...form.elements.servico.options].some(o=>o.value && o.value===service)){status.textContent='Selecione um serviço válido.';return;}
     if(mobile && (!/^\+?[\d\s().-]+$/.test(mobile)||!/^\d{10,15}$/.test(mobile.replace(/\D/g,'')))){status.textContent='Informe um telefone válido, com DDD, ou deixe o campo em branco.';form.elements.telefone.focus();return;}
+    const selected=form.elements.servico.selectedOptions[0];
+    const displayService=service==='Outro'?'Outro / Preciso de orientação':service.split(' — ')[0]+' — '+selected.textContent.trim();
     const optional=[['Empresa','empresa'],['Telefone','telefone'],['Estágio do projeto','estagio'],['Prazo desejado','prazo'],['Investimento estimado','investimento']].filter(([,k])=>get(k)).map(([label,k])=>`${label}: ${get(k)}`);
-    const text=['Olá, WibeIT! Gostaria de solicitar um orçamento.','',`Nome: ${name}`,`E-mail: ${get('email')}`,`Serviço: ${service}`,...optional,'','Projeto:',message].join('\n');
+    const text=['Olá, WibeIT! Gostaria de solicitar um orçamento.','',`Nome: ${name}`,`E-mail: ${get('email')}`,`Serviço: ${displayService}`,...optional,'','Projeto:',message].join('\n');
     preview.value=text;result.hidden=false;wa.hidden=!phone;email.hidden=!address;
     if(phone)wa.href=waUrl(text);
-    if(address)email.href=`mailto:${mailRecipient}?subject=${encodeURIComponent('Orçamento WibeIT - '+service)}&body=${encodeURIComponent(text)}`;
+    if(address)email.href=`mailto:${mailRecipient}?subject=${encodeURIComponent('Orçamento WibeIT - '+displayService)}&body=${encodeURIComponent(text)}`;
     status.textContent=phone||address?'Solicitação preparada. Escolha um canal e confirme o envio no aplicativo. Nenhum dado foi enviado ainda.':'Solicitação preparada. Os canais oficiais ainda não estão configurados; copie ou salve a mensagem. Nenhum dado foi enviado.';
     track('quote_prepared','form');preview.focus();
   });
@@ -122,4 +126,5 @@
   q('#copy-quote').addEventListener('click',async()=>{if(result.hidden)return;try{await navigator.clipboard.writeText(preview.value);status.textContent='Mensagem copiada.';track('quote_copy','form');}catch{preview.focus();preview.select();status.textContent='Selecione e copie a mensagem manualmente (Ctrl+C).';}});
   q('#save-quote').addEventListener('click',()=>{if(result.hidden)return;const url=URL.createObjectURL(new Blob([preview.value],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='solicitacao-wibeit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Arquivo preparado para download.';track('quote_download','form');});
   form.querySelector('button[type=submit]').disabled=false;
+  form.hidden=false;
 })();

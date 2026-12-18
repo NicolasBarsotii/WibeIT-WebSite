@@ -1,13 +1,13 @@
-# WibeIT V4.0 — Checklist de homologação e lançamento
+# WibeIT V4.0.2 — Checklist de homologação e lançamento
 
 **Status:** release de código-fonte, não publicação comercial homologada. Nenhum deploy, mensagem ou inscrição em ferramenta externa foi realizado nesta entrega.
 
 ## 1. Confirmações da empresa
 
-- [ ] Confirmar os cinco serviços de Infrastructure que faltam (14 de 19 serviços estão presentes).
+- [ ] Conferir apenas os 14 serviços aprovados. As cinco sugestões adicionais continuam fora do catálogo.
 - [ ] Validar os escopos, limites, prazos e condições de contratação do catálogo e FAQ.
 - [ ] Decidir se as três ofertas serão sob consulta ou terão preços públicos; confirmar R$ 390, R$ 25 e R$ 75 ou editar os valores antes de habilitá-los.
-- [ ] Definir domínio oficial e confirmar sua titularidade.
+- [ ] Confirmar a titularidade da origem na Vercel e o plano compatível com o uso pretendido.
 - [ ] Configurar ao menos um canal oficial de contato. Recomenda-se WhatsApp Business e e-mail comercial.
 - [ ] Revisar a política de privacidade, tratamento e retenção de dados, contatos e termos aplicáveis com base nas práticas reais da empresa.
 - [ ] Confirmar autorização de uso dos elementos de marca e portfólio e definir licença do repositório.
@@ -34,7 +34,7 @@
 - [ ] Testar URLs diretas das cinco páginas, recarga e parâmetros de pré-seleção.
 - [ ] Conferir HTTP 200, cabeçalhos de segurança, CSP, downloads, reprodução e inexistência de erros no console.
 - [ ] Conferir URLs canônicas, `robots.txt`, sitemap e imagem social no domínio final.
-- [ ] Adicionar endereço publicado ao README e testar compartilhamento em aplicativos de mensagens.
+- [ ] Conferir o endereço no README e testar compartilhamento. Em uma URL inexistente, confirmar status 404 e links de retorno. Verificar as cinco páginas sem noindex em produção e o sitemap com cinco URLs.
 
 ## 4. Pós-publicação
 
@@ -51,4 +51,4 @@ Não iniciar prospecção com formulário sem canal de recebimento, domínio nã
 
 ## Atualização V4.0.1 — canais de contato
 
-Os canais iniciais informados já estão configurados em `js/config.js`: WhatsApp, e-mail e Instagram. São dados públicos, não credenciais. O Instagram é um perfil de contato informado, não necessariamente um perfil institucional. Em produção, as variáveis `WIBEIT_WHATSAPP`, `WIBEIT_EMAIL` e `WIBEIT_INSTAGRAM` são opcionais e substituem os valores do arquivo. Confirme o recebimento real e a titularidade dos canais antes da divulgação. O domínio continua pendente; `WIBEIT_SITE_URL` deve ser configurado somente quando definido.
+Os canais iniciais informados já estão configurados em `js/config.js`: WhatsApp, e-mail e Instagram. São dados públicos, não credenciais. O Instagram é um perfil de contato informado, não necessariamente um perfil institucional. Em produção, as variáveis `WIBEIT_WHATSAPP`, `WIBEIT_EMAIL` e `WIBEIT_INSTAGRAM` são opcionais e substituem os valores do arquivo. Confirme o recebimento real e a titularidade dos canais antes da divulgação. A origem informada é `https://wibeit-website.vercel.app`. Confirme o domínio de produção antes de configurar `WIBEIT_SITE_URL`.

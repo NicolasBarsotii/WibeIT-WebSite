@@ -12,7 +12,7 @@ checks=[]
 def passed(s): checks.append(s); print('PASS:',s,flush=True)
 refs=0
 for file in root.rglob('*.html'):
- if 'dist' in file.relative_to(root).parts: continue
+ if any(part in {'dist','.git','node_modules'} for part in file.relative_to(root).parts): continue
  doc=BeautifulSoup(file.read_text(),'html.parser')
  ids=[el['id'] for el in doc.select('[id]')]; assert len(set(ids))==len(ids),file
  for tag in doc.find_all(['a','img','link','script','video','source','track']):
@@ -21,7 +21,7 @@ for file in root.rglob('*.html'):
    if not v: continue
    u=urlsplit(v)
    if u.scheme or u.netloc: continue
-   target=(file.parent/unquote(u.path)).resolve() if u.path else file
+   target=((root/unquote(u.path).lstrip('/')) if u.path.startswith('/') else (file.parent/unquote(u.path))).resolve() if u.path else file
    if target.is_dir(): target=target/'index.html'
    assert target.exists(),(file,v)
    if u.fragment and target.suffix=='.html': assert BeautifulSoup(target.read_text(),'html.parser').find(id=unquote(u.fragment)),(file,v)
@@ -36,7 +36,7 @@ passed(f'{refs} referências locais e IDs únicos')
 for file in (root/'js').glob('*.js'): subprocess.run(['node','--check',str(file)],check=True)
 passed('Sintaxe de todos os scripts JS')
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
+ b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,args=['--no-sandbox','--disable-dev-shm-usage'])
  context=b.new_context(viewport={'width':1440,'height':1000},reduced_motion='reduce',accept_downloads=True)
  errors=[]
  page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
@@ -176,5 +176,13 @@ with sync_playwright() as pw:
   assert page.locator('footer a[href*="instagram.com"]').get_attribute('rel')=='noopener noreferrer'
  assert not errors,errors
  passed('V4.0.1: canais informados, orçamento, rodapé nas cinco páginas e responsividade')
+ goto(config=actual)
+ for a in page.locator('[data-catalog-card] [data-service]').all():
+  expected=a.get_attribute('data-service');a.click()
+  assert page.locator('[name=servico]').input_value()==expected
+ goto('index.html?servico=Creative%20%E2%80%94%20Edi%C3%A7%C3%A3o%20de%20fotos#contato',config=actual)
+ assert page.locator('[name=servico]').input_value()=='Creative — Edição de fotos'
+ assert page.locator('[name=servico] option:checked').inner_text()=='Edição de fotografias'
+ passed('V4.0.2: 14 CTAs e parâmetros antigos preservados com nomenclatura atualizada')
  b.close()
 print(f'TOTAL: {len(checks)} grupos de verificações aprovados')

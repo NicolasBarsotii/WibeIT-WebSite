@@ -1,8 +1,8 @@
-// Prévia sem domínio continua disponível. Produção indexável exige canal oficial.
-import {fileURLToPath} from 'node:url';
-import {parseOrigin,readCommercial,assertLaunch} from './release-config.mjs';
-const origin=parseOrigin(process.env.WIBEIT_SITE_URL);
-if(process.env.VERCEL_ENV==='production' && origin){
- assertLaunch(origin,await readCommercial(fileURLToPath(new URL('../',import.meta.url))));
+// A Vercel deve informar o ambiente. Não permita que produção caia silenciosamente em preview.
+const env=process.env.VERCEL_ENV;
+if(!['production','preview','development'].includes(env)){
+ console.error('Build Vercel bloqueado: VERCEL_ENV ausente ou inválido. Ative Automatically expose System Environment Variables nas configurações do projeto.');
+ process.exitCode=1;
+}else{
+ await import('./build.mjs');
 }
-await import('./build.mjs');

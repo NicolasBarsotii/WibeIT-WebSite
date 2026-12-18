@@ -30,72 +30,86 @@
     {
       "name": "Landing pages",
       "description": "Transforme visitantes em oportunidades de contato.",
-      "fragment": "servico-01"
+      "fragment": "servico-01",
+      "code": "DEV-01"
     },
     {
       "name": "Sites institucionais",
       "description": "Apresente sua empresa com credibilidade e clareza.",
-      "fragment": "servico-02"
+      "fragment": "servico-02",
+      "code": "DEV-02"
     },
     {
       "name": "Sistemas personalizados",
       "description": "Centralize informações e simplifique a operação.",
-      "fragment": "servico-03"
+      "fragment": "servico-03",
+      "code": "DEV-03"
     },
     {
       "name": "Aplicativos móveis nativos",
       "description": "Leve seus serviços e processos para o celular.",
-      "fragment": "servico-04"
+      "fragment": "servico-04",
+      "code": "DEV-04"
     },
     {
       "name": "Automação com inteligência artificial",
       "description": "Reduza tarefas repetitivas e conecte seus processos.",
-      "fragment": "servico-05"
+      "fragment": "servico-05",
+      "code": "DEV-05"
     },
     {
       "name": "Desenvolvimento de chatbots",
       "description": "Organize o atendimento e a triagem de solicitações.",
-      "fragment": "servico-06"
+      "fragment": "servico-06",
+      "code": "DEV-06"
     },
     {
       "name": "Banners e artes digitais",
       "description": "Destaque sua marca com comunicação visual consistente.",
-      "fragment": "servico-07"
+      "fragment": "servico-07",
+      "code": "CRE-01"
     },
     {
-      "name": "Edição de fotos",
+      "name": "Edição de fotografias",
       "description": "Melhore a apresentação das suas imagens.",
-      "fragment": "servico-08"
+      "fragment": "servico-08",
+      "code": "CRE-02"
     },
     {
       "name": "Edição de vídeos",
       "description": "Comunique sua mensagem em vídeos mais claros e envolventes.",
-      "fragment": "servico-09"
+      "fragment": "servico-09",
+      "code": "CRE-03"
     },
     {
-      "name": "Formatação",
+      "name": "Formatação de computador",
       "description": "Prepare seu computador para voltar à rotina de uso.",
-      "fragment": "servico-10"
+      "fragment": "servico-10",
+      "code": "INF-01"
     },
     {
-      "name": "Manutenção",
+      "name": "Diagnóstico e manutenção",
       "description": "Identifique problemas e recupere a funcionalidade do equipamento.",
-      "fragment": "servico-11"
+      "fragment": "servico-11",
+      "code": "INF-02"
     },
     {
       "name": "Montagem de computadores",
       "description": "Monte uma configuração adequada à sua necessidade.",
-      "fragment": "servico-12"
+      "fragment": "servico-12",
+      "code": "INF-03"
     },
     {
-      "name": "Upgrades",
+      "name": "Instalação de upgrades",
       "description": "Melhore o equipamento sem trocar tudo desnecessariamente.",
-      "fragment": "servico-13"
+      "fragment": "servico-13",
+      "code": "INF-04"
     },
     {
-      "name": "Consultoria de compra",
+      "name": "Consultoria de compra de hardware",
       "description": "Escolha equipamentos com mais segurança e clareza.",
-      "fragment": "servico-14"
+      "fragment": "servico-14",
+      "code": "INF-05"
     }
   ]
 }
